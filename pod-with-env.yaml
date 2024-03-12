@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: pod-with-env-vars
+spec:
+  containers:
+  - image: lokeshkr453/fortune:env-lokesh2
+    name: lokesh-script-2
+    env:
+    - name: INTERVAL
+      value: "10"
+    volumeMounts:
+    - name: html
+      mountPath: /var/htdocs
+    ports:
+    - containerPort: 8080
+      protocol: TCP
+  volumes:
+  - name: html
+    emptyDir: 
+      sizeLimit: 500Mi
+      medium: Memory
